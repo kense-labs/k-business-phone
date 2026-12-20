@@ -1,4 +1,4 @@
-namespace core;
+namespace business_phone_core;
 
 import std;
 

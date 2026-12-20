@@ -1,7 +1,7 @@
 namespace business_phone;
 
 import std;
-import .internal.core;
+import .internal.business_phone_core;
 
 struct E164Number {
     ok:          bool     = false,
@@ -26,8 +26,8 @@ fn format_number(raw: const u8[:]) -> E164Number {
     var digits: i64      = 0;
     for i in 1..raw.len {
         let c = raw[i];
-        if core::is_sep(c) { continue; }
-        if !core::is_digit(c) {
+        if business_phone_core::is_sep(c) { continue; }
+        if !business_phone_core::is_digit(c) {
             return E164Number { ok: false, rc: 2, .. };
         }
         if digits == 0 && c == 48 {
