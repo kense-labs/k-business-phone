@@ -10,7 +10,7 @@ struct E164Number {
     formatted:   u8[..20] = "",
 }
 
-fn phone_diagnostic(rc: i64) -> const u8[:] {
+inline fn phone_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_e164_plus_prefix"; }
     if rc == 2 { return "illegal_phone_character"; }
@@ -18,7 +18,7 @@ fn phone_diagnostic(rc: i64) -> const u8[:] {
     return "e164_digit_length_out_of_range";
 }
 
-fn format_number(raw: const u8[:]) -> E164Number {
+inline fn format_number(raw: const u8[:]) -> E164Number {
     if raw.len < 2 || raw[0] != 43 {
         return E164Number { ok: false, rc: 1, .. };
     }
